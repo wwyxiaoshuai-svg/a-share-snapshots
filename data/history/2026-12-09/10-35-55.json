@@ -1,0 +1,490 @@
+{
+  "schema_version": 2,
+  "extension_version": "3.2.1",
+  "source": "HiThink Financial-API",
+  "date": "2026-12-09",
+  "captured_at": "2026-12-09T10:35:55+08:00",
+  "collection_started_at": "2026-12-09T10:35:24+08:00",
+  "collection_seconds": 30.968,
+  "is_trading_day": true,
+  "session_status": "TRADING_AM",
+  "source_timestamps_ms": {
+    "indices": 1796783725000,
+    "market_min": 1796783724000,
+    "market_max": 1796783747000
+  },
+  "indices": {
+    "上证指数": {
+      "thscode": "000001.SH",
+      "last_price": 3621.4,
+      "prev_price": 3639.59,
+      "price_change": -18.19,
+      "pct": -0.499782,
+      "open_price": 3630.07,
+      "high_price": 3634.23,
+      "low_price": 3618.6,
+      "volume": 20673996000,
+      "turnover": 327680830000
+    },
+    "沪深300": {
+      "thscode": "000300.SH",
+      "last_price": 3989.13,
+      "prev_price": 4013.84,
+      "price_change": -24.71,
+      "pct": -0.61562,
+      "open_price": 3999.21,
+      "high_price": 4003.74,
+      "low_price": 3987.31,
+      "volume": 6936670600,
+      "turnover": 163910270000
+    },
+    "创业板指": {
+      "thscode": "399006.SZ",
+      "last_price": 2299.2052,
+      "prev_price": 2335.8426,
+      "price_change": -36.6374,
+      "pct": -1.568488,
+      "open_price": 2308.1194,
+      "high_price": 2336.7548,
+      "low_price": 2299.2052,
+      "volume": 7321102100,
+      "turnover": 159567290000
+    },
+    "科创50": {
+      "thscode": "000688.SH",
+      "last_price": 1359.79,
+      "prev_price": 1366.16,
+      "price_change": -6.37,
+      "pct": -0.46627,
+      "open_price": 1352.36,
+      "high_price": 1385.46,
+      "low_price": 1348.26,
+      "volume": 369442200,
+      "turnover": 45097747000
+    }
+  },
+  "market": {
+    "scope": "仅沪深两市 .SH / .SZ A股，排除 .BJ",
+    "stock_count": 5226,
+    "valid_quotes": 5221,
+    "unquoted": 5,
+    "advancers": 692,
+    "decliners": 4446,
+    "unchanged": 83,
+    "turnover_yuan": 699745142834.9,
+    "turnover_yi": 6997.45,
+    "advance_ratio_pct": 13.25,
+    "advancers_turnover_yi": 2128.26,
+    "decliners_turnover_yi": 4807.57,
+    "unchanged_turnover_yi": 61.62,
+    "turnover_interpretation": "涨/跌股票当日累计成交额之和，不代表资金净流入或净流出"
+  },
+  "integrity": {
+    "snapshot_type": "MANUAL_REALTIME",
+    "time_rule": "GitHub手动抓取时间，非固定时点；非盘中是最近可用数据",
+    "two_markets_scope": "仅 .SH 和 .SZ A股，排除 .BJ",
+    "market_pagination_pages": null,
+    "market_batch_requests": 53,
+    "market_fetch_mode": "FIXED_SH_SZ_ROSTER",
+    "market_roster_count": 5226,
+    "market_roster_timestamp_ms": 1796781624577,
+    "market_initial_missing_codes": 0,
+    "market_missing_codes": 0,
+    "api_total_before_market_filter": null,
+    "breadth_sum": 5221,
+    "raw_rows_retrieved": 5226,
+    "market_collection_attempts": 1,
+    "pagination_retry_errors": [],
+    "note": "按采集时沪深A股代码表显式分批请求，完整性按股票代码核对；报价非严格同秒；板块可能含重复成分股"
+  },
+  "sectors": {
+    "半导体": {
+      "index_name": "半导体",
+      "index_type": "industry",
+      "index_match_method": "exact",
+      "thscode": "881121.TI",
+      "quote": {
+        "thscode": "881121.TI",
+        "last_price": 13019.453,
+        "prev_price": 13192.651,
+        "price_change": -173.198,
+        "pct": -1.312837,
+        "open_price": 13059.682,
+        "high_price": 13344.996,
+        "low_price": 12991.273,
+        "volume": 1544748000,
+        "turnover": 98883785000
+      },
+      "constituents": {
+        "constituent_count": 184,
+        "matched_stock_count": 184,
+        "coverage_pct": 100.0,
+        "valid_quotes": 184,
+        "advancers": 36,
+        "decliners": 148,
+        "unchanged": 0,
+        "advance_ratio_pct": 19.57,
+        "constituents_turnover_yi": 985.74,
+        "note": "行业成分股可能跨板块重复；成交额总和不是资金净流入。覆盖率低于80%时不提供成交额。"
+      }
+    },
+    "半导体设备": {
+      "index_name": "半导体设备",
+      "index_type": "industry",
+      "index_match_method": "exact",
+      "thscode": "884229.TI",
+      "quote": {
+        "thscode": "884229.TI",
+        "last_price": 194722.01,
+        "prev_price": 195348.68,
+        "price_change": -626.67,
+        "pct": -0.320796,
+        "open_price": 193247.74,
+        "high_price": 199595.59,
+        "low_price": 191802.61,
+        "volume": 94412793,
+        "turnover": 15771467000
+      },
+      "constituents": {
+        "constituent_count": 25,
+        "matched_stock_count": 25,
+        "coverage_pct": 100.0,
+        "valid_quotes": 25,
+        "advancers": 10,
+        "decliners": 15,
+        "unchanged": 0,
+        "advance_ratio_pct": 40.0,
+        "constituents_turnover_yi": 155.9,
+        "note": "行业成分股可能跨板块重复；成交额总和不是资金净流入。覆盖率低于80%时不提供成交额。"
+      }
+    },
+    "芯片": {
+      "index_name": "芯片概念",
+      "index_type": "cn_concept",
+      "index_match_method": "exact",
+      "thscode": "885756.TI",
+      "quote": {
+        "thscode": "885756.TI",
+        "last_price": 3982.946,
+        "prev_price": 4031.233,
+        "price_change": -48.287,
+        "pct": -1.197822,
+        "open_price": 4002.491,
+        "high_price": 4060.597,
+        "low_price": 3982.574,
+        "volume": 10640634300,
+        "turnover": 286271660000
+      },
+      "constituents": {
+        "constituent_count": 898,
+        "matched_stock_count": 898,
+        "coverage_pct": 100.0,
+        "valid_quotes": 898,
+        "advancers": 162,
+        "decliners": 725,
+        "unchanged": 11,
+        "advance_ratio_pct": 18.04,
+        "constituents_turnover_yi": 2845.62,
+        "note": "行业成分股可能跨板块重复；成交额总和不是资金净流入。覆盖率低于80%时不提供成交额。"
+      }
+    },
+    "存储芯片": {
+      "index_name": "存储芯片",
+      "index_type": "cn_concept",
+      "index_match_method": "exact",
+      "thscode": "886042.TI",
+      "quote": {
+        "thscode": "886042.TI",
+        "last_price": 2037.426,
+        "prev_price": 2062.488,
+        "price_change": -25.062,
+        "pct": -1.215134,
+        "open_price": 2042.846,
+        "high_price": 2078.193,
+        "low_price": 2032.183,
+        "volume": 1988207000,
+        "turnover": 89157334000
+      },
+      "constituents": {
+        "constituent_count": 201,
+        "matched_stock_count": 201,
+        "coverage_pct": 100.0,
+        "valid_quotes": 201,
+        "advancers": 43,
+        "decliners": 157,
+        "unchanged": 1,
+        "advance_ratio_pct": 21.39,
+        "constituents_turnover_yi": 888.38,
+        "note": "行业成分股可能跨板块重复；成交额总和不是资金净流入。覆盖率低于80%时不提供成交额。"
+      }
+    },
+    "通信设备": {
+      "index_name": "通信设备",
+      "index_type": "industry",
+      "index_match_method": "exact",
+      "thscode": "881129.TI",
+      "quote": {
+        "thscode": "881129.TI",
+        "last_price": 7231.495,
+        "prev_price": 7328.388,
+        "price_change": -96.893,
+        "pct": -1.32216,
+        "open_price": 7284.875,
+        "high_price": 7371.237,
+        "low_price": 7230.917,
+        "volume": 993416290,
+        "turnover": 42403977000
+      },
+      "constituents": {
+        "constituent_count": 88,
+        "matched_stock_count": 88,
+        "coverage_pct": 100.0,
+        "valid_quotes": 88,
+        "advancers": 16,
+        "decliners": 70,
+        "unchanged": 2,
+        "advance_ratio_pct": 18.18,
+        "constituents_turnover_yi": 418.51,
+        "note": "行业成分股可能跨板块重复；成交额总和不是资金净流入。覆盖率低于80%时不提供成交额。"
+      }
+    },
+    "CPO光模块": {
+      "index_name": "共封装光学(CPO)",
+      "index_type": "cn_concept",
+      "index_match_method": "unique_partial",
+      "thscode": "886033.TI",
+      "quote": {
+        "thscode": "886033.TI",
+        "last_price": 4360.476,
+        "prev_price": 4443.902,
+        "price_change": -83.426,
+        "pct": -1.877314,
+        "open_price": 4403.051,
+        "high_price": 4460.383,
+        "low_price": 4360.171,
+        "volume": 3389901000,
+        "turnover": 110175800000
+      },
+      "constituents": {
+        "constituent_count": 231,
+        "matched_stock_count": 231,
+        "coverage_pct": 100.0,
+        "valid_quotes": 231,
+        "advancers": 29,
+        "decliners": 199,
+        "unchanged": 3,
+        "advance_ratio_pct": 12.55,
+        "constituents_turnover_yi": 1095.04,
+        "note": "行业成分股可能跨板块重复；成交额总和不是资金净流入。覆盖率低于80%时不提供成交额。"
+      }
+    },
+    "PCB": {
+      "index_name": "PCB概念",
+      "index_type": "cn_concept",
+      "index_match_method": "exact",
+      "thscode": "885959.TI",
+      "quote": {
+        "thscode": "885959.TI",
+        "last_price": 1981.297,
+        "prev_price": 2018.899,
+        "price_change": -37.602,
+        "pct": -1.8625,
+        "open_price": 2003.755,
+        "high_price": 2023.288,
+        "low_price": 1981.297,
+        "volume": 1907161000,
+        "turnover": 52394323000
+      },
+      "constituents": {
+        "constituent_count": 231,
+        "matched_stock_count": 231,
+        "coverage_pct": 100.0,
+        "valid_quotes": 231,
+        "advancers": 25,
+        "decliners": 205,
+        "unchanged": 1,
+        "advance_ratio_pct": 10.82,
+        "constituents_turnover_yi": 521.93,
+        "note": "行业成分股可能跨板块重复；成交额总和不是资金净流入。覆盖率低于80%时不提供成交额。"
+      }
+    },
+    "机器人": {
+      "index_name": "机器人概念",
+      "index_type": "cn_concept",
+      "index_match_method": "exact",
+      "thscode": "885517.TI",
+      "quote": {
+        "thscode": "885517.TI",
+        "last_price": 3337.303,
+        "prev_price": 3375.8,
+        "price_change": -38.497,
+        "pct": -1.140382,
+        "open_price": 3357.388,
+        "high_price": 3392.495,
+        "low_price": 3337.236,
+        "volume": 10610629100,
+        "turnover": 196871250000
+      },
+      "constituents": {
+        "constituent_count": 1185,
+        "matched_stock_count": 1185,
+        "coverage_pct": 100.0,
+        "valid_quotes": 1185,
+        "advancers": 190,
+        "decliners": 979,
+        "unchanged": 16,
+        "advance_ratio_pct": 16.03,
+        "constituents_turnover_yi": 1955.37,
+        "note": "行业成分股可能跨板块重复；成交额总和不是资金净流入。覆盖率低于80%时不提供成交额。"
+      }
+    },
+    "电网设备": {
+      "index_name": "电网设备",
+      "index_type": "industry",
+      "index_match_method": "exact",
+      "thscode": "881278.TI",
+      "quote": {
+        "thscode": "881278.TI",
+        "last_price": 5182.212,
+        "prev_price": 5194.873,
+        "price_change": -12.661,
+        "pct": -0.243721,
+        "open_price": 5182.753,
+        "high_price": 5263.565,
+        "low_price": 5176.065,
+        "volume": 888446190,
+        "turnover": 9514390700
+      },
+      "constituents": {
+        "constituent_count": 125,
+        "matched_stock_count": 125,
+        "coverage_pct": 100.0,
+        "valid_quotes": 125,
+        "advancers": 43,
+        "decliners": 81,
+        "unchanged": 1,
+        "advance_ratio_pct": 34.4,
+        "constituents_turnover_yi": 93.46,
+        "note": "行业成分股可能跨板块重复；成交额总和不是资金净流入。覆盖率低于80%时不提供成交额。"
+      }
+    },
+    "算力": {
+      "index_name": "算力租赁",
+      "index_type": "cn_concept",
+      "index_match_method": "exact",
+      "thscode": "886050.TI",
+      "quote": {
+        "thscode": "886050.TI",
+        "last_price": 1186.082,
+        "prev_price": 1205.698,
+        "price_change": -19.616,
+        "pct": -1.626941,
+        "open_price": 1198.491,
+        "high_price": 1203.566,
+        "low_price": 1185.83,
+        "volume": 2858992100,
+        "turnover": 39551753000
+      },
+      "constituents": {
+        "constituent_count": 187,
+        "matched_stock_count": 187,
+        "coverage_pct": 100.0,
+        "valid_quotes": 187,
+        "advancers": 19,
+        "decliners": 167,
+        "unchanged": 1,
+        "advance_ratio_pct": 10.16,
+        "constituents_turnover_yi": 391.92,
+        "note": "行业成分股可能跨板块重复；成交额总和不是资金净流入。覆盖率低于80%时不提供成交额。"
+      }
+    }
+  },
+  "sector_meta": {
+    "resolution": {
+      "半导体": {
+        "status": "resolved",
+        "thscode": "881121.TI",
+        "name": "半导体",
+        "tag": "industry",
+        "match": "exact"
+      },
+      "半导体设备": {
+        "status": "resolved",
+        "thscode": "884229.TI",
+        "name": "半导体设备",
+        "tag": "industry",
+        "match": "exact"
+      },
+      "芯片": {
+        "status": "resolved",
+        "thscode": "885756.TI",
+        "name": "芯片概念",
+        "tag": "cn_concept",
+        "match": "exact"
+      },
+      "存储芯片": {
+        "status": "resolved",
+        "thscode": "886042.TI",
+        "name": "存储芯片",
+        "tag": "cn_concept",
+        "match": "exact"
+      },
+      "通信设备": {
+        "status": "resolved",
+        "thscode": "881129.TI",
+        "name": "通信设备",
+        "tag": "industry",
+        "match": "exact"
+      },
+      "CPO光模块": {
+        "status": "resolved",
+        "thscode": "886033.TI",
+        "name": "共封装光学(CPO)",
+        "tag": "cn_concept",
+        "match": "unique_partial"
+      },
+      "PCB": {
+        "status": "resolved",
+        "thscode": "885959.TI",
+        "name": "PCB概念",
+        "tag": "cn_concept",
+        "match": "exact"
+      },
+      "机器人": {
+        "status": "resolved",
+        "thscode": "885517.TI",
+        "name": "机器人概念",
+        "tag": "cn_concept",
+        "match": "exact"
+      },
+      "电网设备": {
+        "status": "resolved",
+        "thscode": "881278.TI",
+        "name": "电网设备",
+        "tag": "industry",
+        "match": "exact"
+      },
+      "算力": {
+        "status": "resolved",
+        "thscode": "886050.TI",
+        "name": "算力租赁",
+        "tag": "cn_concept",
+        "match": "exact"
+      }
+    },
+    "timestamp_ms": 1796783750000
+  },
+  "capital_flow": {
+    "status": "UNAVAILABLE",
+    "main_fund_net_inflow": null,
+    "note": "当前外部API未开放官方主力资金接口；成交额、涨跌广度不可冒充资金净流入"
+  },
+  "comparison": {
+    "available": false,
+    "reason": "上一份快照不是同一自然日"
+  },
+  "data_quality": {
+    "status": "OK",
+    "notices": []
+  }
+}
