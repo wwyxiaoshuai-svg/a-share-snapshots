@@ -71,7 +71,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          git add -- data/funds/history data/funds/latest.json data/funds/quality.json data/funds/archive
+          git add -- data/funds
           if git diff --cached --quiet; then exit 0; fi
           git diff --cached --name-only | while IFS= read -r p; do
             case "$p" in
