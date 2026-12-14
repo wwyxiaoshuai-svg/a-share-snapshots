@@ -34,6 +34,9 @@ jobs:
 
   live_validation:
     if: github.event_name == 'pull_request'
+    concurrency:
+      group: fund-nav-pr-${{ github.event.pull_request.number }}
+      cancel-in-progress: true
     needs: test
     runs-on: ubuntu-latest
     timeout-minutes: 25
@@ -45,7 +48,16 @@ jobs:
         with:
           node-version: '22'
       - name: Live source validation (read only; incomplete data fails readiness)
-        run: node scripts/fund_nav/collect.mjs --dry-run --full
+        run: node scripts/fund_nav/collect.mjs --dry-run --full --export-validation
+      - name: Upload public NAV validation report and history
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: fund-nav-validation
+          path: .fund-nav-validation/
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 14
 
   collect:
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
