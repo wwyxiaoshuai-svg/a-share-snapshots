@@ -1,0 +1,245 @@
+{
+  "schema_version": 1,
+  "description": "Public fund NAV monitoring universe; no personal account information.",
+  "funds": [
+    {
+      "code": "007467",
+      "label": "华泰柏瑞红利低波C",
+      "name_tokens": [
+        "华泰柏瑞",
+        "红利低波",
+        "C"
+      ],
+      "qdii": false
+    },
+    {
+      "code": "070009",
+      "label": "嘉实超短债C",
+      "name_tokens": [
+        "嘉实",
+        "超短债",
+        "C"
+      ],
+      "qdii": false
+    },
+    {
+      "code": "217022",
+      "label": "招商产业债券A",
+      "name_tokens": [
+        "招商",
+        "产业债",
+        "A"
+      ],
+      "qdii": false
+    },
+    {
+      "code": "016186",
+      "label": "广发电力公用事业C",
+      "name_tokens": [
+        "广发",
+        "电力公用事业",
+        "C"
+      ],
+      "qdii": false
+    },
+    {
+      "code": "160213",
+      "label": "国泰纳斯达克100",
+      "name_tokens": [
+        "国泰",
+        "纳斯达克100"
+      ],
+      "qdii": true
+    },
+    {
+      "code": "012738",
+      "label": "广发创新药C",
+      "name_tokens": [
+        "广发",
+        "创新药",
+        "C"
+      ],
+      "qdii": false
+    },
+    {
+      "code": "012349",
+      "label": "天弘恒生科技C",
+      "name_tokens": [
+        "天弘",
+        "恒生科技",
+        "C"
+      ],
+      "qdii": true
+    },
+    {
+      "code": "019547",
+      "label": "招商纳斯达克100A",
+      "name_tokens": [
+        "招商",
+        "纳斯达克100",
+        "A"
+      ],
+      "qdii": true
+    },
+    {
+      "code": "019548",
+      "label": "招商纳斯达克100C",
+      "name_tokens": [
+        "招商",
+        "纳斯达克100",
+        "C"
+      ],
+      "qdii": true
+    },
+    {
+      "code": "017641",
+      "label": "摩根标普500A",
+      "name_tokens": [
+        "摩根",
+        "标普500",
+        "A"
+      ],
+      "qdii": true
+    },
+    {
+      "code": "005693",
+      "label": "广发军工C",
+      "name_tokens": [
+        "广发",
+        "军工",
+        "C"
+      ],
+      "qdii": false
+    },
+    {
+      "code": "020482",
+      "label": "招商机器人C",
+      "name_tokens": [
+        "招商",
+        "机器人",
+        "C"
+      ],
+      "qdii": false
+    },
+    {
+      "code": "016708",
+      "label": "华夏有色金属C",
+      "name_tokens": [
+        "华夏",
+        "有色金属",
+        "C"
+      ],
+      "qdii": false
+    },
+    {
+      "code": "020640",
+      "label": "广发半导体材料设备C",
+      "name_tokens": [
+        "广发",
+        "半导体材料设备",
+        "C"
+      ],
+      "qdii": false
+    },
+    {
+      "code": "008971",
+      "label": "大成纳斯达克100C",
+      "name_tokens": [
+        "大成",
+        "纳斯达克100",
+        "C"
+      ],
+      "qdii": true
+    },
+    {
+      "code": "000834",
+      "label": "大成纳斯达克100A",
+      "name_tokens": [
+        "大成",
+        "纳斯达克100",
+        "A"
+      ],
+      "qdii": true
+    },
+    {
+      "code": "011613",
+      "label": "华夏科创50C",
+      "name_tokens": [
+        "华夏",
+        "科创50",
+        "C"
+      ],
+      "qdii": false
+    },
+    {
+      "code": "012552",
+      "label": "天弘芯片A",
+      "name_tokens": [
+        "天弘",
+        "芯片",
+        "A"
+      ],
+      "qdii": false
+    },
+    {
+      "code": "018816",
+      "label": "方正富邦核心优势C",
+      "name_tokens": [
+        "方正富邦",
+        "核心优势",
+        "C"
+      ],
+      "qdii": false
+    },
+    {
+      "code": "007818",
+      "label": "国泰通信设备C",
+      "name_tokens": [
+        "国泰",
+        "通信设备",
+        "C"
+      ],
+      "qdii": false
+    },
+    {
+      "code": "021528",
+      "label": "财通成长优选C",
+      "name_tokens": [
+        "财通",
+        "成长优选",
+        "C"
+      ],
+      "qdii": false
+    },
+    {
+      "code": "025857",
+      "label": "华夏电网设备C",
+      "name_tokens": [
+        "华夏",
+        "电网设备",
+        "C"
+      ],
+      "qdii": false
+    },
+    {
+      "code": "006021",
+      "label": "广发沪深300增强C",
+      "name_tokens": [
+        "广发",
+        "沪深300",
+        "C"
+      ],
+      "qdii": false
+    },
+    {
+      "code": "002611",
+      "label": "博时黄金C",
+      "name_tokens": [
+        "博时",
+        "黄金",
+        "C"
+      ],
+      "qdii": false
+    }
+  ]
+}

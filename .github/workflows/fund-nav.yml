@@ -1,0 +1,104 @@
+name: Fund NAV database
+
+on:
+  pull_request:
+    paths:
+      - 'data/funds/registry.json'
+      - 'scripts/fund_nav/**'
+      - '.github/workflows/fund-nav.yml'
+  workflow_dispatch:
+  schedule:
+    # Beijing time: 23:20, 08:20, 12:20 (UTC+8)
+    - cron: '20 15 * * *'
+    - cron: '20 0 * * *'
+    - cron: '20 4 * * *'
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Syntax and deterministic fixture tests
+        run: |
+          node --check scripts/fund_nav/collect.mjs
+          node scripts/fund_nav/collect.mjs --self-test
+
+  live_validation:
+    if: github.event_name == 'pull_request'
+    concurrency:
+      group: fund-nav-pr-${{ github.event.pull_request.number }}
+      cancel-in-progress: true
+    needs: test
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Live source validation (read only; incomplete data fails readiness)
+        run: node scripts/fund_nav/collect.mjs --dry-run --full --export-validation
+      - name: Upload public NAV validation report and history
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: fund-nav-validation
+          path: .fund-nav-validation/
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 14
+
+  collect:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: test
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write
+    concurrency:
+      group: fund-nav-main-writer
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Collect disclosed NAVs and quality report
+        run: node scripts/fund_nav/collect.mjs
+      - name: Commit generated fund data only
+        shell: bash
+        run: |
+          set -euo pipefail
+          git add -- data/funds
+          if git diff --cached --quiet; then exit 0; fi
+          git diff --cached --name-only | while IFS= read -r p; do
+            case "$p" in
+              data/funds/history/*|data/funds/latest.json|data/funds/quality.json|data/funds/archive/*) ;;
+              *) echo "Refusing unexpected path: $p"; exit 1 ;;
+            esac
+          done
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Update public fund NAV data'
+          for attempt in 1 2 3; do
+            git fetch origin main
+            git rebase origin/main
+            if git push origin HEAD:main; then exit 0; fi
+            sleep 5
+          done
+          echo 'Unable to push without overwriting concurrent changes'
+          exit 1
